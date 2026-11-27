@@ -1,0 +1,51 @@
+---
+title: "UI Design Resource Lifecycle, Versioning & Compliance"
+date: "2026-11-27"
+status: "Plan Approved (In Progress)"
+phase: "Post-Plan Documentation Hook"
+slug: "design-workflow-integration"
+plan_path: "/Users/gpfister/.gemini/antigravity/brain/5ad6c8bc-7024-4816-9d5f-81b572a35645/plan.md"
+specification_path: "/Users/gpfister/.gemini/antigravity/brain/44bd4471-bfce-4117-8e3b-3091362f8892/specification.md"
+adrs:
+  - "[[architecture/adr-018-design-workflow-integration-and-local-resource-sync|ADR-018: UI Design Resource Lifecycle, Versioning & Local Sync Compliance]]"
+tags:
+  - feature
+  - agentic-design-plugin
+  - agentic-coding-plugin
+  - coding-design
+  - coding-review
+  - design-sync
+  - plan-approved
+affected_plugins:
+  - agentic-design-plugin
+  - agentic-coding-plugin
+branch: "feature/design-workflow-integration"
+aliases:
+  - design-workflow-integration
+---
+
+# Feature: UI Design Resource Lifecycle, Versioning & Compliance
+
+> [!NOTE] Lifecycle Status: Post-Plan Hook (`defer_pr=true`)
+> - **Approved Plan**: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/5ad6c8bc-7024-4816-9d5f-81b572a35645/plan.md)
+> - **Architecture Plan**: [[architecture/design-workflow-integration|Architecture Plan: Design Workflow Integration & Local Resource Sync]]
+> - **Decision Record**: [[architecture/adr-018-design-workflow-integration-and-local-resource-sync|ADR-018]]
+> - **Target Branch**: `feature/design-workflow-integration` across `agentic-design-plugin` and `agentic-coding-plugin`
+
+---
+
+## 1. Summary
+
+Integrates the UI design resource lifecycle (`FR-1` through `FR-5`) across `agentic-design-plugin` and `agentic-coding-plugin` so UI tasks discover/version PenPot resources early, declare local repository sync targets (`DESIGN.md`, `assets/`, `docs/design/<resource>.penpot`) for `@coding-plan` and `@coding-develop`, enforce component reuse, and gate merges in `@coding-review` via an offline design compliance audit.
+
+---
+
+## 2. Requirements Breakdown (`FR-1` – `FR-5`)
+
+| Requirement | Scope | Key Agents |
+| :--- | :--- | :--- |
+| **`FR-1`: Early Discovery & `Design Resources`** | Clarify UI design availability early; invoke `@coding-design` during clarify/specify; mandate `## Design Resources` in `specification.md` (PenPot IDs, external links, or `N/A — Non-UI task`). | `@coding`, `@coding-clarify`, `@coding-specify`, `@coding-design` |
+| **`FR-2`: Non-Destructive PenPot Versioning** | Never overwrite or delete prior versioned PenPot pages/screens unless explicitly instructed; increment semantic versioned page/screen names. | `@coding-design` |
+| **`FR-3`: Local Repository Resource Sync** | Declare `DESIGN.md`, `assets/`, `docs/design/<resource>.penpot` in `design-spec.md` (`## Local Repository Resource Sync`), schedule in `plan.md`, write & commit in `.worktrees/<slug>`. | `@coding-design`, `@coding-plan`, `@coding-develop` |
+| **`FR-4`: Offline Design Compliance Gate** | `@coding-review` (strictly no MCP tools) audits `git diff`, `DESIGN.md`, `assets/`, `docs/design/<resource>.penpot`; `Design Compliance & Local Resource Sync` section in `review-<slug>.md` blocks merge on UI drift or missing local updates. | `@coding-review` |
+| **`FR-5`: Component Reuse & Fallback** | Enforce inspecting/reusing existing PenPot/codebase components across design, plan, develop, and review, with graceful fallback when `agentic-design-plugin` is absent or Figma/external tools are used. | `@coding-design`, `@coding-plan`, `@coding-develop`, `@coding-review`, `@coding` |
