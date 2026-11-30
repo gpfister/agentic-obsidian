@@ -20,10 +20,12 @@ tags:
   - angular-19
   - agentic-coding-plugin
   - agentic-design-plugin
+  - agentic-project-documenting-plugin
   - coding-design
   - design-sync
   - semantic-versioning
   - change-request-loop
+  - sketch
   - penpot
   - mcp
   - github-publication
@@ -48,6 +50,32 @@ tags:
 # Workspace Release Changelog
 
 Chronological log of cross-repository releases, feature merges, and architectural upgrades across the `agentic` workspace.
+
+---
+
+## [2026-11-30] — First-Class Sketch Support in `agentic-design-plugin` & Ecosystem (`sketch-first-class-support`)
+
+> [!NOTE] Release Summary: `sketch-first-class-support` Merged & Released across 4 Repositories
+> - **Architecture Decision**: [[architecture/adr-019-sketch-first-class-support|ADR-019: First-Class Sketch Support in agentic-design-plugin & Ecosystem]]
+> - **Feature Note**: [[features/sketch-first-class-support|Feature: First-Class Sketch Support in agentic-design-plugin & Ecosystem]]
+> - **Architecture Note**: [[architecture/sketch-first-class-support|Architecture Plan: First-Class Sketch Support]]
+> - **Verification**: `7/7` automated tests passing in `agentic-design-plugin` (`uv run pytest` in `0.02s`), `32/32` automated tests passing in `agentic-coding-plugin` (`uv run pytest` in `0.03s`), `15/15` automated tests passing in `agentic-project-documenting-plugin` (`uv run pytest` in `0.03s`), `5/5` root `AGENTS.md`/`README.md` parity matches, QA review **PASS** ([review-sketch-first-class-support.md](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md)) with zero unplanned changes.
+> - **Branch & Worktree Lifecycle**: Merged via GitHub [`agentic-design-plugin` PR #2](https://github.com/gpfister/agentic-design-plugin/pull/2) (`2da82bd`), [`agentic-coding-plugin` PR #10](https://github.com/gpfister/agentic-coding-plugin/pull/10) (`b6398b5`), [`agentic-project-documenting-plugin` PR #4](https://github.com/gpfister/agentic-project-documenting-plugin/pull/4) (`4956d89`), and [`agentic` PR #5](https://github.com/gpfister/agentic/pull/5) (`101efbc`) into `main`; `.worktrees/sketch-first-class-support` removed & pruned across all 4 repositories; `feature/sketch-first-class-support` deleted locally & remotely; primary repositories clean on `main`.
+
+### Overview & Key Capabilities Delivered
+Elevated **Sketch** (`${SKETCH_MCP_URL:-http://localhost:31126/mcp}`) to a first-class MCP-backed UI/UX design backend alongside **PenPot** (`${PENPOT_MCP_URL:-http://localhost:4401/mcp}`) across [`agentic-design-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-design-plugin), [`agentic-coding-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding-plugin), [`agentic-project-documenting-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-project-documenting-plugin), and root [`agentic`](file:///Users/gpfister/Development/Projects/gpfister/agentic):
+- **Dual First-Class Backends & External/Local Fallback (`FR-1`, `FR-2`)**:
+  - Auto-detects target design backend from `docs/design/*.sketch`, `docs/design/*.penpot`, `DESIGN.md`, `specification.md` `## Design Resources`, and prompt context, asking strictly one question at a time via Dual-Mode Question Relay when both or neither are indicated.
+- **Sketch MCP Configuration & Fail-Fast Connectivity (`FR-3`, `FR-4`)**:
+  - Documents `sketch` (`SKETCH_MCP_URL`) alongside `penpot` (`PENPOT_MCP_URL`) in external `mcp_config.json`, enforces `get_guide` pre-flight before `run_code`, non-destructive semantic versioning on Sketch pages/artboards, and Library/Symbol/Swatch/Shared Style reuse.
+- **Local Repository Resource Sync & Offline Compliance (`FR-5`, `FR-6`)**:
+  - Mirrors `.penpot` local sync for `DESIGN.md`, `assets/`, and `docs/design/<resource>.sketch` across `design-spec.md`, `specification.md`, `plan.md`, `@coding-develop` (with user-assisted Sketch Cloud/unsaved fallback), offline MCP-free `@coding-review`, and `@coding-document` design archival (`designs/`), backed by offline `uv run pytest` contract tests.
+
+### Merged Repositories & Release Commits
+- [`agentic-design-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-design-plugin): [PR #2](https://github.com/gpfister/agentic-design-plugin/pull/2) merged into `main` at `2da82bd` — `feat(design): add first-class Sketch MCP support alongside PenPot (#2)` (**7/7 tests passed**).
+- [`agentic-coding-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding-plugin): [PR #10](https://github.com/gpfister/agentic-coding-plugin/pull/10) merged into `main` at `b6398b5` — `feat: add first-class Sketch support alongside PenPot across coding lifecycle (#10)` (**32/32 tests passed**).
+- [`agentic-project-documenting-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-project-documenting-plugin): [PR #4](https://github.com/gpfister/agentic-project-documenting-plugin/pull/4) merged into `main` at `4956d89` — `feat(document): support Sketch alongside PenPot in design archival (#4)` (**15/15 tests passed**).
+- [`agentic` (root)](file:///Users/gpfister/Development/Projects/gpfister/agentic): [PR #5](https://github.com/gpfister/agentic/pull/5) merged into `main` at `101efbc` — `docs(workspace): document first-class Sketch support alongside PenPot (#5)` (**5/5 paired matches**).
 
 ---
 
