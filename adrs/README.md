@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records Index"
-date: "2026-11-26"
+date: "2026-11-30"
 tags:
   - architecture-decisions
   - adrs
@@ -29,5 +29,5 @@ Directory of formal Architecture Decision Records for the `agentic` workspace.
 | [[architecture/adr-014-ui-design-stage-and-change-request-loop\|ADR-014]] | UI Design Stage & Change-Request Loop Between Specification and Planning | Accepted | 2026-11-25 | Strict `@coding-design` placement, dual-condition `DesignCheck`, Dual-Mode `design-spec.md` gate, Branch A/B change-request loop, Fast-Path consistency |
 | [[architecture/adr-015-minigma-ai-web-app-spartan-ui-and-screen-cleanup\|ADR-015]] | Minigma AI Web App: spartan/ui + Tailwind CSS 4 Migration, Dual-Theme Tokens, and Route Surface Reduction | Accepted | 2026-11-25 | `@angular/material` phase-out, `spartan/ui` + Tailwind CSS 4, Late Sun / Twilight dual-theme tokens, Auth/Onboarding/Chat route reduction, `.worktrees/penpot-ui-alignment` |
 | [[architecture/adr-016-obsidian-vault-worktree-and-pr-lifecycle\|ADR-016]] | Obsidian Vault Git Worktree & PR Lifecycle for @coding-document | Accepted | 2026-11-26 | Self-managed `*-obsidian/` `.worktrees/<slug>` on `docs/<slug>`, `defer_pr` multi-phase accumulation, Remote/Local/Non-Git release, Hybrid PR Waiting Gate, Dual-Mode Question Relay |
-
 | [[architecture/adr-017-semantic-laya-triage-and-parallel-choice-noul-decomposition\|ADR-017]] | Semantic Laya Triage & Parallel `choice` + `noul` Decomposition | Accepted | 2026-11-26 | `agentic-prompt-triage-plugin`, semantic `criteria` keys, parallel `choice` + `noul`, `requires_changes` / `is_mixed` gating, `usage` diagnostics, calibrated `confidence` |
+| [[architecture/adr-019-sketch-first-class-support\|ADR-019]] | First-Class Sketch Support in `agentic-design-plugin` & Ecosystem | Accepted | 2026-11-30 | `SKETCH_MCP_URL`, `PENPOT_MCP_URL`, auto-detection, `get_guide` pre-flight, semantic versioning, symbol/library reuse, `docs/design/*.sketch` local sync, offline `@coding-review` |

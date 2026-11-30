@@ -1,10 +1,11 @@
 ---
 adr_id: "019"
 title: "First-Class Sketch Support in agentic-design-plugin & Ecosystem"
-status: "proposed"
+status: "accepted"
 date: "2026-11-30"
 specification_path: "/Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/specification.md"
 plan_path: "/Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/plan.md"
+review_path: "/Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md"
 tags:
   - architecture-decision
   - agentic-design-plugin
@@ -14,13 +15,16 @@ tags:
   - sketch
   - penpot
   - mcp
-  - proposed
+  - accepted
 aliases:
   - ADR-019
   - adr-019-sketch-first-class-support
 ---
 
 # ADR-019: First-Class Sketch Support in `agentic-design-plugin` & Ecosystem
+
+> [!NOTE] Status: Accepted (Pre-Merge Hook)
+> Implemented across 4 polyrepo worktrees (`feature/sketch-first-class-support`) and approved by `@coding-review` ([review-sketch-first-class-support.md](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md)) with zero unplanned changes and all contract tests passing (`7/7`, `32/32`, `15/15`, and `5/5` root grep matches).
 
 ## Context
 
@@ -69,3 +73,4 @@ Elevate **Sketch** to a first-class MCP-backed design backend alongside **PenPot
 - [[architecture/adr-018-design-workflow-integration-and-local-resource-sync|ADR-018: UI Design Resource Lifecycle, Versioning & Local Sync Compliance]]
 - [Approved Specification](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/specification.md)
 - [Approved Implementation Plan](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/plan.md)
+- [Code Review & QA Audit](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md)
