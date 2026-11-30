@@ -16,6 +16,7 @@ tags:
   - penpot
   - mcp
   - accepted
+  - released
 aliases:
   - ADR-019
   - adr-019-sketch-first-class-support
@@ -23,8 +24,8 @@ aliases:
 
 # ADR-019: First-Class Sketch Support in `agentic-design-plugin` & Ecosystem
 
-> [!NOTE] Status: Accepted (Pre-Merge Hook)
-> Implemented across 4 polyrepo worktrees (`feature/sketch-first-class-support`) and approved by `@coding-review` ([review-sketch-first-class-support.md](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md)) with zero unplanned changes and all contract tests passing (`7/7`, `32/32`, `15/15`, and `5/5` root grep matches).
+> [!NOTE] Status: Accepted & Released (Post-Merge Hook)
+> Merged into `main` across all 4 repositories ([`agentic-design-plugin` PR #2](https://github.com/gpfister/agentic-design-plugin/pull/2) `2da82bd`, [`agentic-coding-plugin` PR #10](https://github.com/gpfister/agentic-coding-plugin/pull/10) `b6398b5`, [`agentic-project-documenting-plugin` PR #4](https://github.com/gpfister/agentic-project-documenting-plugin/pull/4) `4956d89`, [`agentic` PR #5](https://github.com/gpfister/agentic/pull/5) `101efbc`) after `@coding-review` approval ([review-sketch-first-class-support.md](file:///Users/gpfister/.gemini/antigravity/brain/8232ec0a-eae5-47c8-a811-306d384fa62a/review-sketch-first-class-support.md)) with zero unplanned changes and all contract tests passing (`7/7`, `32/32`, `15/15`, and `5/5` root grep matches).
 
 ## Context
 
