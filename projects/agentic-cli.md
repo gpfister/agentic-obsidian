@@ -1,0 +1,182 @@
+---
+title: "agentic-cli Project Specification & Topology"
+date: "2026-12-20"
+tags:
+  - project
+  - agentic-cli
+  - golang
+  - cli
+  - workspace-management
+aliases:
+  - agentic-cli
+  - agentic
+---
+
+# `agentic-cli` — Workspace Synchronization & Management Tool
+
+## 1. Project Overview & Identification
+`agentic-cli` is a high-performance, cross-platform workspace synchronization and multi-repository management command-line tool implemented in Go 1.27. It compiles to a standalone, dependency-free binary named `agentic`.
+
+Designed as the core coordination utility for multi-repository Agentic ecosystems, `agentic-cli` replaces brittle shell-scripted Makefiles and ad-hoc Git loops with a robust, declarative two-tier state reconciliation engine.
+
+- **Module Path**: `github.com/gpfister/agentic-cli`
+- **Binary Name**: `agentic`
+- **Primary Remote**: `git@github.com:gpfister/agentic-cli.git`
+- **Default Branch**: `main`
+- **Feature Branch**: `feature/agentic-cli`
+- **Runtime Toolchain**: Go 1.27
+- **License**: MIT License (Copyright &copy; 2026 Greg PFISTER)
+
+---
+
+## 2. Architecture & Design Principles
+
+```mermaid
+flowchart TD
+    subgraph DeclarativeState["Declarative Two-Tier State"]
+        Manifest["manifest.json<br/>(Committed Desired State)"]
+        Lockfile["manifest-lock.json<br/>(Local Synchronized State)"]
+    end
+
+    subgraph CLI["agentic CLI Binary (cmd/)"]
+        RootCmd["agentic (root.go)"]
+        SyncCmd["sync (sync.go)"]
+        StatusCmd["status / st (status.go)"]
+        PullCmd["pull (pull.go)"]
+        PushCmd["push (push.go)"]
+        DiffCmd["diff (diff.go)"]
+        VersionCmd["version (version.go)"]
+    end
+
+    subgraph CoreEngine["Core Engine Layers (internal/)"]
+        Reconciler["internal/manifest<br/>(Reconciliation Planner & Atomic IO)"]
+        GitOps["internal/git<br/>(Safe Git Execution & Diff Parser)"]
+        TUI["internal/tui<br/>(Lip Gloss Badges, Cards & Bubble Tea Prompts)"]
+    end
+
+    subgraph Workspace["Multi-Repo Workspace"]
+        Repo1["repo-1/ (.git)"]
+        Repo2["repo-2/ (.git)"]
+        RepoN["repo-n/ (.git)"]
+    end
+
+    RootCmd --> SyncCmd & StatusCmd & PullCmd & PushCmd & DiffCmd & VersionCmd
+    SyncCmd --> Reconciler
+    StatusCmd & PullCmd & PushCmd & DiffCmd --> GitOps
+    Reconciler --> GitOps
+    SyncCmd & StatusCmd --> TUI
+    GitOps --> Workspace
+    Manifest & Lockfile <--> Reconciler
+```
+
+### 2.1 Core Architectural Invariants
+1. **Declarative State Model**:
+   - Desired state is explicitly tracked in `manifest.json` (committed to source control).
+   - Realized synchronized state is cached in `manifest-lock.json` (local, Git-ignored, updated atomically via temp file rename).
+2. **Data Loss Prevention**:
+   - Zero unintentional deletions: removing a repository from `manifest.json` marks it as deprecated.
+   - Deletion of deprecated repositories is blocked if uncommitted changes or untracked files are present, unless `--force` is explicitly provided.
+   - Interactive Bubble Tea confirmation prompts for TTY terminals; strict `--force` requirement in non-interactive CI environments.
+3. **Fast-Forward Invariant**:
+   - Synchronization pulls strictly enforce `git pull --ff-only` to guarantee local development branches never suffer accidental merge commits or detached conflicts.
+4. **Sub-Second Execution**:
+   - High-throughput parallel Git status queries using bounded worker goroutine pools (< 500ms execution across 20 repositories).
+
+---
+
+## 3. Repository File Layout
+
+```text
+agentic-cli/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml               # PR validation, linting, cross-platform unit tests, build matrix
+│       └── release.yml          # Tag-driven multi-arch compilation, release notes, asset upload
+├── cmd/
+│   ├── root.go                  # Root command definition, global flags (--manifest, --json, --verbose)
+│   ├── sync.go                  # Reconciliation command with interactive Bubble Tea prompts
+│   ├── status.go                # Status command (alias: st) with Lip Gloss cards and badges
+│   ├── pull.go                  # Fast-forward pull command across all repositories
+│   ├── push.go                  # Push active branches with upstream validation
+│   ├── diff.go                  # Concise git diff stats across repositories
+│   └── version.go               # Semantic version, commit SHA, build date, platform info
+├── internal/
+│   ├── git/                     # Safe Git abstraction layer
+│   │   ├── git.go               # Command runner, branch detection, status inspection
+│   │   ├── diff.go              # Diff and stat parsers
+│   │   └── errors.go            # Custom Git domain error definitions
+│   ├── manifest/                # Manifest and lockfile parsing, serialization, and diffing
+│   │   ├── manifest.go          # manifest.json structures and schema validation
+│   │   ├── lock.go              # manifest-lock.json management and atomic writes
+│   │   └── reconcile.go         # Diff calculation (to clone, to update, to delete)
+│   └── tui/                     # Charmbracelet Bubble Tea / Lip Gloss / Bubbles components
+│       ├── confirmation.go      # Interactive confirmation model for repo deletions
+│       ├── status_table.go      # Styled Lip Gloss repository card and status views
+│       ├── spinner.go           # Progress and spinner wrappers
+│       └── styles.go            # Color palette, Lip Gloss token definitions, badges
+├── scripts/
+│   └── build.sh                 # Local multi-arch compilation script
+├── .gitignore                   # Go build artifacts, IDE files, manifest-lock.json
+├── .golangci.yml                # Strict linting configuration
+├── CONTRIBUTING.md              # Contributor guidelines
+├── go.mod                       # Go 1.27 module definition
+├── go.sum                       # Dependency checksums
+├── install.sh                   # Multi-platform bootstrap installation script
+├── LICENSE                      # MIT License (Copyright 2026 Greg PFISTER)
+├── Makefile                     # Developer targets (build, test, lint, cross-compile, install)
+├── README.md                    # Comprehensive usage, architecture, and configuration guide
+└── RELEASE_NOTES.md             # Release history and release notes source
+```
+
+---
+
+## 4. Multi-Architecture Compilation Matrix
+
+`agentic-cli` compiles to native binaries for exactly 5 target OS and architecture pairs:
+
+| Platform OS | Target Arch | Binary File | Archive Format |
+| :--- | :--- | :--- | :--- |
+| **Darwin (macOS)** | `arm64` (Apple Silicon) | `agentic` | `agentic_darwin_arm64.tar.gz` |
+| **Linux** | `amd64` | `agentic` | `agentic_linux_amd64.tar.gz` |
+| **Linux** | `arm64` | `agentic` | `agentic_linux_arm64.tar.gz` |
+| **Windows** | `amd64` | `agentic.exe` | `agentic_windows_amd64.zip` |
+| **Windows** | `arm64` | `agentic.exe` | `agentic_windows_arm64.zip` |
+
+> [!IMPORTANT]
+> macOS `amd64` (Intel) is strictly unsupported. The bootstrap installer `install.sh` actively detects and rejects Intel macOS targets.
+
+---
+
+## 5. Development & Verification Guide
+
+### 5.1 Build Targets
+```bash
+# Build native binary for host machine
+make build
+
+# Run comprehensive test suite with race detector
+make test
+
+# Execute strict static analysis and linting
+make lint
+
+# Cross-compile all 5 target platform archives and checksums
+make cross-compile
+
+# Install binary to $GOPATH/bin
+make install
+```
+
+### 5.2 Verification Checklist
+- [x] Approved Technical Specification: [specification.md](file:///Users/gpfister/.gemini/antigravity/brain/dcd3929e-c85a-4937-80b3-cb0bed1cc2eb/specification.md)
+- [x] Approved Implementation Plan: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/eb25fdda-5335-4bda-9e90-46339fb0729b/plan.md)
+- [ ] Source implementation in `agentic-cli/` on branch `feature/agentic-cli`
+- [ ] Verification across Unit Tests (`make test`), Linter (`make lint`), and Cross-Compile (`make cross-compile`)
+
+---
+
+## 6. Cross-References
+- [[features/agentic-cli|Feature Specification: agentic-cli]]
+- [[architecture/agentic-cli|Architecture Design & Work Breakdown: agentic-cli]]
+- [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+- [[architecture/overview|Workspace Architecture Overview]]

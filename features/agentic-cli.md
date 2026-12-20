@@ -1,0 +1,154 @@
+---
+title: "Feature Specification: agentic-cli"
+date: "2026-12-20"
+tags:
+  - feature
+  - agentic-cli
+  - cobra
+  - bubbletea
+  - git-orchestration
+aliases:
+  - agentic-cli-feature
+---
+
+# Feature Specification: `agentic-cli`
+
+## 1. Summary & User Need
+
+In the multi-repository Agentic workspace, maintaining repository synchronization across multiple independent Git repositories (`agentic-coding-plugin`, `agentic-design-plugin`, `agentic-obsidian`, etc.) has historically depended on shell loops inside a root `Makefile`.
+
+This approach presented critical usability and safety gaps:
+- **No Declarative Desired State**: Developers and autonomous agents lacked a central manifest declaring repository topology and tracking synchronized states.
+- **Accidental Loss or Directory Clutter**: Removing a repository entry left orphaned directories, or risking deletion of uncommitted developer edits.
+- **Platform Incompatibilities**: Makefile shell loops depended on Bash, GNU Make, and Unix tools, failing on native Windows.
+- **Lack of Structured Agent Introspection**: Autonomous subagents could not query workspace health, branch tracking, or commit statuses via structured JSON.
+
+`agentic-cli` solves these challenges by introducing `agentic`, a compiled Go 1.27 CLI binary with Charmbracelet TUI visualizations and machine-readable JSON outputs.
+
+---
+
+## 2. Functional Requirements (FR)
+
+### FR-1: Manifest & Lockfile Specification
+- **`manifest.json` (Committed Desired State)**:
+  - Stored at `./manifest.json` (or specified via `--manifest <path>`).
+  - Declares schema version, protocol (`"ssh"` or `"https"`), organization, and repository list.
+  - Each repository defines: `name`, `path`, `url`, and target `branch`.
+- **`manifest-lock.json` (Local Realized State)**:
+  - Stored at `./manifest-lock.json` alongside `manifest.json`.
+  - Excluded from Git (`.gitignore`).
+  - Written atomically via temporary file replacement (`manifest-lock.json.tmp` -> rename).
+  - Tracks `last_synced` timestamp and active commit SHA per repository.
+- **Reconciliation Engine**:
+  - Automatically calculates disjoint sets:
+    1. **To Clone**: Declared in manifest, missing on disk.
+    2. **To Update**: Declared in manifest, present on disk.
+    3. **To Deprecate**: Present in lockfile or disk, missing from current manifest.
+
+### FR-2: CLI Command Hierarchy & User Experience
+
+```text
+agentic [command] [flags]
+
+Available Commands:
+  sync        Synchronize workspace state with manifest.json
+  status      Display repository branches, ahead/behind, and worktree status (alias: st)
+  pull        Execute fast-forward pull (--ff-only) across all repositories
+  push        Push active commits with remote tracking validation
+  diff        Show concise git diff stats for modified repositories
+  version     Print semver version, commit SHA, build date, and runtime platform
+
+Global Flags:
+  -m, --manifest string   Path to manifest.json (default "./manifest.json")
+      --json              Output structured machine-readable JSON
+  -v, --verbose           Enable verbose debug output
+  -h, --help              Help for agentic
+```
+
+#### Detailed Command Behaviors:
+- **`agentic sync`**:
+  - Flags: `--force` / `-f`, `--dry-run`.
+  - Bounded concurrency cloning of missing repositories.
+  - Fast-forward pulling of existing repositories.
+  - Deprecation safety:
+    - If a deprecated repository has uncommitted changes or untracked files, deletion is aborted immediately unless `--force` is set.
+    - If clean (or `--force` enabled):
+      - In interactive TTY: Displays interactive Charmbracelet Bubble Tea confirmation modal.
+      - In non-interactive CI: Halts with error code 1 unless `--force` is set.
+- **`agentic status` (alias: `agentic st`)**:
+  - Visual output: Lip Gloss cards and styled tables with status badges (`[CLEAN]`, `[MODIFIED]`, `[AHEAD]`, `[BEHIND]`, `[DETACHED]`).
+  - JSON output: When `--json` is supplied, outputs an array of repository status objects.
+- **`agentic pull`**:
+  - Executes `git pull --ff-only`.
+  - Skips and alerts on dirty or diverged repositories.
+- **`agentic push`**:
+  - Detects ahead commits (`ahead > 0`), validates upstream tracking, and executes `git push`.
+- **`agentic diff`**:
+  - Runs `git diff --stat` (and `--cached --stat`) on dirty repositories; omits clean repositories.
+- **`agentic version`**:
+  - Outputs semantic version, Git commit SHA, build date (UTC), Go runtime version, and OS/Arch.
+
+### FR-3: Safe Git Operations Layer (`internal/git`)
+- Context-aware execution bounds on all Git subprocesses.
+- Domain error mapping: `ErrNotGitRepo`, `ErrDirtyWorktree`, `ErrDivergedBranch`, `ErrDetachedHead`, `ErrAuthenticationFailed`.
+- Pure Go path handling via `filepath.Clean` and `filepath.FromSlash`.
+
+### FR-4: TUI & Formatting Layer (`internal/tui`)
+- Lip Gloss color tokens: cyan (`#00D7D7`), magenta (`#FF5FAF`), success green (`#00AF5F`), warning yellow (`#FFD700`), danger red (`#FF005F`), muted gray (`#626262`).
+- Bubble Tea interactive confirmation dialog for repo deletion with arrow, tab, y/n, and enter key navigation.
+- Charmbracelet Bubbles spinner for concurrent network tasks.
+- Non-TTY fallback when `term.IsTerminal` returns false.
+
+### FR-5: Build System & Target Matrix
+- Go 1.27 toolchain.
+- Native binaries for exactly 5 architectures:
+  - `darwin/arm64` (Apple Silicon)
+  - `linux/amd64`
+  - `linux/arm64`
+  - `windows/amd64`
+  - `windows/arm64`
+- macOS Intel (`darwin/amd64`) is explicitly excluded.
+
+### FR-6: CI/CD Automation
+- `.github/workflows/ci.yml`: PR validation on Ubuntu, macOS (M-series), and Windows runners (`lint`, `test -race`, `dry-run-build`).
+- `.github/workflows/release.yml`: Git tag-driven release extracting `RELEASE_NOTES.md`, building all 5 archives, generating `checksums.txt`, and publishing assets.
+
+### FR-7: Bootstrap Installer (`install.sh`)
+- Automated platform detection (`uname -s`, `uname -m`).
+- Explicit rejection of macOS Intel (`x86_64`) with actionable error.
+- GitHub Releases asset download, SHA-256 checksum verification, and installation to `/usr/local/bin` or `~/.local/bin`.
+
+### FR-8: Licensing & Documentation
+- MIT License with `Copyright (c) 2026 Greg PFISTER`.
+- Comprehensive `README.md`, `CONTRIBUTING.md`, and `RELEASE_NOTES.md`.
+
+---
+
+## 3. Edge Cases & Resilience Strategy
+
+| Edge Case | Failure Scenario | System Mitigation |
+| :--- | :--- | :--- |
+| **Deprecated Repo is Dirty** | Manifest removes repo `foo`, but `foo` has uncommitted local edits. | `agentic sync` inspects worktree status; aborts deletion with explicit list of dirty files unless `--force` is supplied. |
+| **Headless CI / Non-TTY** | Deletion attempted in automated CI pipeline without terminal. | Checks `term.IsTerminal`. If non-interactive and `--force` is absent, exits immediately with code 1. |
+| **Diverged Local Branch** | Local repo branch has diverged from remote tracking branch. | `git pull --ff-only` safely rejects merge. CLI alerts user and continues processing other independent repositories. |
+| **Detached HEAD State** | Repository is detached on a commit SHA. | `agentic status` displays `[DETACHED]` badge. `agentic pull` skips repository with a warning. |
+| **Missing Git Binary** | Host environment lacks `git` in `$PATH`. | Pre-flight validation in `cmd/root.go` verifies `exec.LookPath("git")` and exits with an actionable installation error. |
+
+---
+
+## 4. Verification & Acceptance Criteria
+
+- [ ] `agentic sync` clones declared missing repositories, updates existing repos via `--ff-only`, and safely reconciles deprecated repos.
+- [ ] Attempting to delete a dirty deprecated repository halts with code 1 and preserves files unless `--force` is used.
+- [ ] `agentic status` accurately reflects clean, modified, ahead, behind, and detached states, with valid JSON output under `--json`.
+- [ ] Unit and integration tests pass with zero race conditions (`go test -race -v ./...`).
+- [ ] Strict `golangci-lint` check passes with zero warnings or errors.
+- [ ] Cross-compilation produces verified archives for all 5 target platforms with valid `checksums.txt`.
+- [ ] Bootstrap `install.sh` successfully resolves platforms and verifies SHA-256 signatures.
+
+---
+
+## 5. Artifact Links
+- Approved Specification: [specification.md](file:///Users/gpfister/.gemini/antigravity/brain/dcd3929e-c85a-4937-80b3-cb0bed1cc2eb/specification.md)
+- Approved Plan: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/eb25fdda-5335-4bda-9e90-46339fb0729b/plan.md)
+- Related ADR: [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
