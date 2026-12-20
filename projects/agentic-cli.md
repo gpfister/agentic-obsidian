@@ -193,6 +193,18 @@ make install
 - **CI / Linter Verification**: `golangci-lint` pinned to `v1.64.6`, `make lint` passing cleanly
 - **Bootstrap Distribution**: `install.sh` verified with fallback `1.0.0` and `VERSION="${VERSION#v}"` input sanitization
 
+### 5.5 Telemetry Surveillance & Release Verification
+- **Telemetry Monitor**: `@coding-monitor` (Telemetry Surveillance Specialist)
+- **Monitoring Report**: [[monitoring/agentic-cli-v1-0-0|Release 1.0.0 Monitoring & Telemetry Verification]]
+- **Workflow Run**: GitHub Actions run [`50665564394`](https://github.com/gpfister/agentic-cli/actions/runs/50665564394) completed in 1m13s (`success`)
+- **Anomalies Observed**: None (0 stream anomalies detected)
+- **Cryptographic Integrity**: All 6 release assets verified against SHA-256 `checksums.txt`
+- **Bootstrap Verification**: `install.sh` executed with `AGENTIC_VERSION=1.0.0`, installing `agentic` binary to `/Users/gpfister/.local/bin/agentic`
+- **Installed Version Verification**:
+  ```text
+  agentic version 1.0.0 (commit: 92f80dcb756113c3cba09bde14c29f7caed42947, built: 2026-12-20T18:50:26Z, go1.27.5 darwin/arm64)
+  ```
+
 ---
 
 ## 6. Cross-References
@@ -202,5 +214,7 @@ make install
 - [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
 - [[features/strict-semver-release|Feature Specification: Strict SemVer Release Tagging & Release Naming]]
 - [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging & Release Naming]]
+- [[monitoring/agentic-cli-v1-0-0|Release 1.0.0 Monitoring & Telemetry Verification]]
+- [[monitoring/index|Monitoring & Telemetry Index]]
 - [[architecture/overview|Workspace Architecture Overview]]
 - Code Review & QA Audit: [review-agentic-cli.md](file:///Users/gpfister/.gemini/antigravity/brain/13a5ad8e-dd8e-4df1-8afb-78179e777452/review-agentic-cli.md)
