@@ -23,7 +23,7 @@ Designed as the core coordination utility for multi-repository Agentic ecosystem
 - **Binary Name**: `agentic`
 - **Primary Remote**: `git@github.com:gpfister/agentic-cli.git`
 - **Default Branch**: `main`
-- **Feature Branch**: `feature/agentic-cli`
+- **Latest Release**: `v1.0.0` (Git Tag: `1.0.0`, commit `92f80dc`)
 - **Runtime Toolchain**: Go 1.27
 - **License**: MIT License (Copyright &copy; 2026 Greg PFISTER)
 
@@ -90,8 +90,8 @@ flowchart TD
 agentic-cli/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml               # PR validation, linting, cross-platform unit tests, build matrix
-│       └── release.yml          # Tag-driven multi-arch compilation, release notes, asset upload
+│       ├── ci.yml               # PR validation, linting, cross-platform unit tests, build matrix (golangci-lint v1.64.6)
+│       └── release.yml          # Tag-driven multi-arch compilation, release notes, asset upload (trigger: [0-9]+.[0-9]+.[0-9]+*, name: vX.Y.Z)
 ├── cmd/
 │   ├── root.go                  # Root command definition, global flags (--manifest, --json, --verbose)
 │   ├── sync.go                  # Reconciliation command with interactive Bubble Tea prompts
@@ -121,7 +121,7 @@ agentic-cli/
 ├── CONTRIBUTING.md              # Contributor guidelines
 ├── go.mod                       # Go 1.27 module definition
 ├── go.sum                       # Dependency checksums
-├── install.sh                   # Multi-platform bootstrap installation script
+├── install.sh                   # Multi-platform bootstrap installation script (fallback 1.0.0, input sanitization)
 ├── LICENSE                      # MIT License (Copyright 2026 Greg PFISTER)
 ├── Makefile                     # Developer targets (build, test, lint, cross-compile, install)
 ├── README.md                    # Comprehensive usage, architecture, and configuration guide
@@ -183,11 +183,24 @@ make install
 - **Smoke Tests**: `bin/agentic version` and `bin/agentic status --manifest manifest.sample.json --json` verified.
 - **Merge Status**: **APPROVED FOR MERGE**.
 
+### 5.4 Strict SemVer Release 1.0.0 & Release Naming Finalization
+- **Feature Specification**: [[features/strict-semver-release|Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z)]]
+- **Architecture Plan**: [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging]]
+- **Architecture Decision**: [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021]]
+- **Release Commit**: `92f80dc` on `main` (`fix(release): enforce strict semver tags, set release title with v prefix, fix ci lint version, and update install.sh`)
+- **Git Tag**: `1.0.0` (Strict SemVer without `v` prefix)
+- **GitHub Release**: `v1.0.0` (Latest release, published with 5 platform archives and `checksums.txt`)
+- **CI / Linter Verification**: `golangci-lint` pinned to `v1.64.6`, `make lint` passing cleanly
+- **Bootstrap Distribution**: `install.sh` verified with fallback `1.0.0` and `VERSION="${VERSION#v}"` input sanitization
+
 ---
 
 ## 6. Cross-References
 - [[features/agentic-cli|Feature Specification: agentic-cli]]
 - [[architecture/agentic-cli|Architecture Design & Work Breakdown: agentic-cli]]
 - [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+- [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
+- [[features/strict-semver-release|Feature Specification: Strict SemVer Release Tagging & Release Naming]]
+- [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging & Release Naming]]
 - [[architecture/overview|Workspace Architecture Overview]]
 - Code Review & QA Audit: [review-agentic-cli.md](file:///Users/gpfister/.gemini/antigravity/brain/13a5ad8e-dd8e-4df1-8afb-78179e777452/review-agentic-cli.md)
