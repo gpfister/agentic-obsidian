@@ -178,15 +178,15 @@ sequenceDiagram
 
 ## 8. Verifiable Acceptance Criteria
 
-- [ ] **AC-1**: `.github/workflows/release.yml` triggers on `'[0-9]+.[0-9]+.[0-9]+*'`.
-- [ ] **AC-2**: `.github/workflows/release.yml` sets `name: v${{ steps.version.outputs.version }}` while publishing under tag `1.0.0`.
-- [ ] **AC-3**: `.github/workflows/ci.yml` uses `version: v1.64.6` for `golangci-lint` and `make lint` passes cleanly.
-- [ ] **AC-4**: `install.sh` defaults fallback to `1.0.0` and strips leading `v` from `AGENTIC_VERSION`.
-- [ ] **AC-5**: Code changes merged and pushed to `origin/main`.
-- [ ] **AC-6**: Legacy `v1.0.0` release/tag purged from GitHub remote; tag `1.0.0` pushed to `origin`.
-- [ ] **AC-7**: GitHub Actions release workflow publishes Release `v1.0.0` (tag `1.0.0`) with 5 platform archives and `checksums.txt`.
-- [ ] **AC-8**: Bootstrap script `install.sh` successfully installs `agentic` version `1.0.0`.
-- [ ] **AC-9**: Obsidian vault documentation is synchronized in `<vault_root>/.worktrees/<slug>` on `docs/<slug>`.
+- [x] **AC-1**: `.github/workflows/release.yml` triggers on `'[0-9]+.[0-9]+.[0-9]+*'`.
+- [x] **AC-2**: `.github/workflows/release.yml` sets `name: v${{ steps.version.outputs.version }}` while publishing under tag `1.0.0`.
+- [x] **AC-3**: `.github/workflows/ci.yml` uses `version: v1.64.6` for `golangci-lint` and `make lint` passes cleanly.
+- [x] **AC-4**: `install.sh` defaults fallback to `1.0.0` and strips leading `v` from `AGENTIC_VERSION`.
+- [x] **AC-5**: Code changes merged and pushed to `origin/main`.
+- [x] **AC-6**: Legacy `v1.0.0` release/tag purged from GitHub remote; tag `1.0.0` pushed to `origin`.
+- [x] **AC-7**: GitHub Actions release workflow publishes Release `v1.0.0` (tag `1.0.0`) with 5 platform archives and `checksums.txt`.
+- [x] **AC-8**: Bootstrap script `install.sh` successfully installs `agentic` version `1.0.0`.
+- [x] **AC-9**: Obsidian vault documentation is synchronized in `<vault_root>/.worktrees/<slug>` on `docs/<slug>`.
 
 ---
 

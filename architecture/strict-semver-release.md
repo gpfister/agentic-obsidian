@@ -233,15 +233,15 @@ Inside `.worktrees/strict-semver-release`:
 
 | Acceptance Criterion | Verification Command | Expected Outcome | Status |
 | :--- | :--- | :--- | :--- |
-| **AC-1**: SemVer Tag Trigger | `grep -A 3 'tags:' .github/workflows/release.yml` | Pattern matches `[0-9]+.[0-9]+.[0-9]+*` | Planned |
-| **AC-2**: Release Name `vX.Y.Z` | `grep 'name: v' .github/workflows/release.yml` | Sets `name: v${{ steps.version.outputs.version }}` | Planned |
-| **AC-3**: Linter Version `v1.64.6` | `grep 'version: v1.64.6' .github/workflows/ci.yml` | Linter action pinned to `v1.64.6` | Planned |
-| **AC-4**: Installer Sanitization | `grep 'VERSION="${VERSION#v}"' install.sh` | Strips leading `v` for asset downloads | Planned |
-| **AC-5**: Merge to `main` | `git -C agentic-cli log -1 --oneline` | Commit present on `origin/main` | Planned |
-| **AC-6**: Purge `v1.0.0` & Tag `1.0.0` | `git -C agentic-cli ls-remote --tags origin` | Tag `1.0.0` present, `v1.0.0` absent | Planned |
-| **AC-7**: GHA Release `v1.0.0` | `gh release view 1.0.0` | Name `v1.0.0`, 5 archives + `checksums.txt` | Planned |
-| **AC-8**: Live `install.sh` | `agentic version` | Prints `Version: 1.0.0` | Planned |
-| **AC-9**: Obsidian Docs Sync | `git -C agentic-obsidian status` | Worktree docs committed on `docs/strict-semver-release` | Active |
+| **AC-1**: SemVer Tag Trigger | `grep -A 3 'tags:' .github/workflows/release.yml` | Pattern matches `[0-9]+.[0-9]+.[0-9]+*` | Verified (`[0-9]+.[0-9]+.[0-9]+*`) |
+| **AC-2**: Release Name `vX.Y.Z` | `grep 'name: v' .github/workflows/release.yml` | Sets `name: v${{ steps.version.outputs.version }}` | Verified (`v1.0.0`) |
+| **AC-3**: Linter Version `v1.64.6` | `grep 'version: v1.64.6' .github/workflows/ci.yml` | Linter action pinned to `v1.64.6` | Verified (`v1.64.6`, `make lint` PASS) |
+| **AC-4**: Installer Sanitization | `grep 'VERSION="${VERSION#v}"' install.sh` | Strips leading `v` for asset downloads | Verified (`install.sh` PASS) |
+| **AC-5**: Merge to `main` | `git -C agentic-cli log -1 --oneline` | Commit present on `origin/main` | Verified (`92f80dc`) |
+| **AC-6**: Purge `v1.0.0` & Tag `1.0.0` | `git -C agentic-cli ls-remote --tags origin` | Tag `1.0.0` present, `v1.0.0` absent | Verified (Tag `1.0.0` on remote) |
+| **AC-7**: GHA Release `v1.0.0` | `gh release view 1.0.0` | Name `v1.0.0`, 5 archives + `checksums.txt` | Verified (`v1.0.0` published) |
+| **AC-8**: Live `install.sh` | `agentic version` | Prints `Version: 1.0.0` | Verified (`Version: 1.0.0`) |
+| **AC-9**: Obsidian Docs Sync | `git -C agentic-obsidian status` | Worktree docs committed on `docs/strict-semver-release` | Verified (`docs/strict-semver-release`) |
 
 ---
 

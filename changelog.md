@@ -12,6 +12,10 @@ tags:
   - pull-request
   - agentic-cli
   - golang
+  - semantic-versioning
+  - release-engineering
+  - github-actions
+  - install-script
   - workspace-synchronization
   - manifest
   - lockfile
@@ -38,6 +42,35 @@ tags:
 # Workspace Release Changelog
 
 Chronological log of cross-repository releases, feature merges, and architectural upgrades across the `agentic` workspace.
+
+---
+
+## [2026-12-20] — Strict SemVer Release Tagging (`1.0.0`) & Release Naming (`v1.0.0`) for `agentic-cli` (`strict-semver-release`)
+
+> [!NOTE] Release Summary: `strict-semver-release` Merged & Released
+> - **Architecture Decision**: [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
+> - **Feature Note**: [[features/strict-semver-release|Feature: Strict SemVer Release Tagging & Release Naming for agentic-cli]]
+> - **Architecture Note**: [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging]]
+> - **Project Note**: [[projects/agentic-cli|Project: agentic-cli Go Implementation]]
+> - **Verification**: `make test` all packages passing (`cmd`, `internal/git`, `internal/manifest`, `internal/tui` in 1.48s), `make lint` clean with `golangci-lint` pinned to `v1.64.6`, `make cross-compile` generated all 5 release archives and `checksums.txt`, GitHub Actions release workflow successfully triggered on tag `1.0.0` and published Release `v1.0.0`, bootstrap script `install.sh` verified with fallback `1.0.0` and leading `v` sanitization.
+> - **Branch & Worktree Lifecycle**: Merged into `main` at `92f80dc` in [`agentic-cli`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-cli); tag `1.0.0` pushed and GitHub Release `v1.0.0` created; worktree `.worktrees/strict-semver-release` removed and pruned; `task/strict-semver-release` deleted; primary repository clean on `main`.
+
+### Overview & Key Capabilities Delivered
+Standardized release engineering and version lifecycle automation for `agentic-cli`:
+- **Strict SemVer Git Tagging (`X.Y.Z`)**:
+  - Updated `.github/workflows/release.yml` to trigger on numeric SemVer tags (`[0-9]+.[0-9]+.[0-9]+*`) instead of legacy `v*` patterns.
+  - Enforces unprefixed SemVer tags (`1.0.0`) for Git and Go module compatibility.
+- **Differentiated GitHub Release Naming (`vX.Y.Z`)**:
+  - Configured `softprops/action-gh-release@v2` to name releases with a leading `v` (`v1.0.0`) while retaining pure SemVer tag references (`1.0.0`).
+  - Automated release notes extraction for `## [1.0.0]` from `RELEASE_NOTES.md`.
+- **CI Toolchain Stabilization**:
+  - Fixed `.github/workflows/ci.yml` and `CONTRIBUTING.md` by pinning `golangci/golangci-lint-action@v6` to active release `v1.64.6` (resolving invalid `v2.16.0` dependency).
+- **Hardened Client Bootstrap Installer (`install.sh`)**:
+  - Updated offline/fallback default version to `1.0.0` (preventing HTTP 404s against legacy `v1.0.0` download paths).
+  - Added input sanitization `VERSION="${VERSION#v}"` to gracefully handle user-supplied `v`-prefixed version arguments (`AGENTIC_VERSION=v1.0.0`).
+
+### Merged Repositories & Release Commits
+- [`agentic-cli`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-cli): Merged into `main` at `92f80dc` — `fix(release): enforce strict semver tags, set release title with v prefix, fix ci lint version, and update install.sh` (Tag `1.0.0`, Release `v1.0.0`).
 
 ---
 

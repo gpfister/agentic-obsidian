@@ -23,7 +23,7 @@ Designed as the core coordination utility for multi-repository Agentic ecosystem
 - **Binary Name**: `agentic`
 - **Primary Remote**: `git@github.com:gpfister/agentic-cli.git`
 - **Default Branch**: `main`
-- **Feature Branch**: `feature/agentic-cli`
+- **Latest Release**: `v1.0.0` (Git Tag: `1.0.0`, commit `92f80dc`)
 - **Runtime Toolchain**: Go 1.27
 - **License**: MIT License (Copyright &copy; 2026 Greg PFISTER)
 
@@ -182,6 +182,16 @@ make install
 - **Cross-Compilation**: 5 release archives generated in `dist/` with valid SHA-256 `checksums.txt`.
 - **Smoke Tests**: `bin/agentic version` and `bin/agentic status --manifest manifest.sample.json --json` verified.
 - **Merge Status**: **APPROVED FOR MERGE**.
+
+### 5.4 Strict SemVer Release 1.0.0 & Release Naming Finalization
+- **Feature Specification**: [[features/strict-semver-release|Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z)]]
+- **Architecture Plan**: [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging]]
+- **Architecture Decision**: [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021]]
+- **Release Commit**: `92f80dc` on `main` (`fix(release): enforce strict semver tags, set release title with v prefix, fix ci lint version, and update install.sh`)
+- **Git Tag**: `1.0.0` (Strict SemVer without `v` prefix)
+- **GitHub Release**: `v1.0.0` (Latest release, published with 5 platform archives and `checksums.txt`)
+- **CI / Linter Verification**: `golangci-lint` pinned to `v1.64.6`, `make lint` passing cleanly
+- **Bootstrap Distribution**: `install.sh` verified with fallback `1.0.0` and `VERSION="${VERSION#v}"` input sanitization
 
 ---
 
