@@ -1,6 +1,6 @@
 ---
 title: "Workspace Release Changelog"
-date: "2026-11-30"
+date: "2026-12-20"
 status: "active"
 tags:
   - changelog
@@ -10,37 +10,25 @@ tags:
   - obsidian-vault
   - defer-pr
   - pull-request
+  - agentic-cli
+  - golang
+  - workspace-synchronization
+  - manifest
+  - lockfile
+  - tui
+  - git-automation
   - agentic-prompt-triage-plugin
-  - laya-router
-  - system-1
-  - semantic-classification
   - minigma-ai-web-app
-  - spartan-ui
-  - tailwind-v4
-  - angular-19
   - agentic-coding-plugin
   - agentic-design-plugin
   - agentic-project-documenting-plugin
   - coding-design
-  - design-sync
-  - semantic-versioning
-  - change-request-loop
   - sketch
   - penpot
   - mcp
-  - github-publication
   - git-worktree
-  - anti-direct-coding
   - coding-develop
   - dual-mode
-  - multi-hop-relay
-  - guardrails
-  - coding-orchestrator
-  - coding-review
-  - plan-audit
-  - unplanned-changes
-  - question-relay
-  - artifact-approval-relay
   - coding-merge
   - branch-cleanup
   - git-prune
@@ -50,6 +38,38 @@ tags:
 # Workspace Release Changelog
 
 Chronological log of cross-repository releases, feature merges, and architectural upgrades across the `agentic` workspace.
+
+---
+
+## [2026-12-20] — Declarative Workspace Synchronization & Multi-Repository Management Tool (`agentic-cli`)
+
+> [!NOTE] Release Summary: `agentic-cli` Merged & Released
+> - **Architecture Decision**: [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization and Multi-Repository Management Tool]]
+> - **Feature Note**: [[features/agentic-cli|Feature: agentic-cli Workspace Synchronization and Management Tool]]
+> - **Architecture Note**: [[architecture/agentic-cli|Architecture Plan: agentic-cli Specification]]
+> - **Project Note**: [[projects/agentic-cli|Project: agentic-cli Go Implementation]]
+> - **Verification**: `go test ./...` all packages passing (`cmd` 0.86s, `internal/git` 0.55s, `internal/manifest` 0.24s, `internal/tui` 0.23s), clean build (`go build -o bin/agentic main.go`), `install.sh` and `Makefile` automation verified.
+> - **Branch & Worktree Lifecycle**: Merged into `main` at `67f02ec` in [`agentic-cli`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-cli); `.worktrees/agentic-cli` removed & pruned; `feature/agentic-cli` merged and deleted; primary repository clean on `main`.
+
+### Overview & Key Capabilities Delivered
+Delivered `agentic-cli`, a high-performance, cross-platform workspace synchronization and multi-repository management command-line tool implemented in Go 1.27, compiling to a standalone binary `agentic`:
+- **Declarative Two-Tier State Reconciliation**:
+  - Replaces brittle shell-scripted Makefiles and ad-hoc Git loops with committed desired state (`manifest.json`) and locally synchronized state (`manifest-lock.json`).
+  - Supports git URLs (SSH/HTTPS), branch tracking, pinned commits, tags, path specifications, optional/shallow flags, and post-sync hook execution.
+- **High-Speed Concurrent Git Engine & Subcommands**:
+  - `agentic sync`: Declarative reconciliation cloning missing repositories, checking out target branches/commits, and updating the lockfile.
+  - `agentic status` (alias `st`): Concurrent repository status inspection with interactive Lip Gloss / Bubbles TUI table or structured JSON output.
+  - `agentic pull`: Concurrent `git pull --ff-only` across all managed repositories with semaphore-bounded worker pools.
+  - `agentic push`: Safe concurrent push across repositories with upstream verification.
+  - `agentic diff`: Multi-repository diff aggregation.
+  - `agentic version`: Build and runtime metadata.
+- **Safety, Hygiene & Distribution**:
+  - Bounded concurrency with worker pools and graceful cancellation via Go contexts.
+  - Atomic file writes for lockfile persistence.
+  - Standalone distribution with `install.sh`, `Makefile`, `.golangci.yml`, GitHub Actions CI workflow, and MIT licensing.
+
+### Merged Repositories & Release Commits
+- [`agentic-cli`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-cli): Merged into `main` at `67f02ec` — `feat(cli): implement agentic multi-repo workspace management CLI` (**All Go test suites passed**).
 
 ---
 
