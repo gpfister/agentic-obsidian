@@ -110,12 +110,13 @@ Global Flags:
 - macOS Intel (`darwin/amd64`) is explicitly excluded.
 
 ### FR-6: CI/CD Automation
-- `.github/workflows/ci.yml`: PR validation on Ubuntu, macOS (M-series), and Windows runners (`lint`, `test -race`, `dry-run-build`).
-- `.github/workflows/release.yml`: Git tag-driven release extracting `RELEASE_NOTES.md`, building all 5 archives, generating `checksums.txt`, and publishing assets.
+- `.github/workflows/ci.yml`: PR validation on Ubuntu, macOS (M-series), and Windows runners (`lint`, `test -race`, `dry-run-build`), pinned to `golangci-lint` `v1.64.6`.
+- `.github/workflows/release.yml`: Git tag-driven release triggered on strict SemVer tags (`[0-9]+.[0-9]+.[0-9]+*`), extracting `RELEASE_NOTES.md`, cross-compiling all 5 platform archives, generating `checksums.txt`, and publishing GitHub Release with name `vX.Y.Z` (tag `X.Y.Z`).
 
 ### FR-7: Bootstrap Installer (`install.sh`)
 - Automated platform detection (`uname -s`, `uname -m`).
 - Explicit rejection of macOS Intel (`x86_64`) with actionable error.
+- Default fallback version `1.0.0` with input sanitization (`VERSION="${VERSION#v}"`).
 - GitHub Releases asset download, SHA-256 checksum verification, and installation to `/usr/local/bin` or `~/.local/bin`.
 
 ### FR-8: Licensing & Documentation
@@ -142,7 +143,7 @@ Global Flags:
 - [x] Attempting to delete a dirty deprecated repository halts with code 1 and preserves files unless `--force` is used.
 - [x] `agentic status` accurately reflects clean, modified, ahead, behind, and detached states, with valid JSON output under `--json`.
 - [x] Unit and integration tests pass with zero race conditions (`go test -race -v ./...`).
-- [x] Strict `golangci-lint` check passes with zero warnings or errors.
+- [x] Strict `golangci-lint` check passes with zero warnings or errors (`v1.64.6`).
 - [x] Cross-compilation produces verified archives for all 5 target platforms with valid `checksums.txt`.
 - [x] Bootstrap `install.sh` successfully resolves platforms and verifies SHA-256 signatures.
 
@@ -178,8 +179,13 @@ The implementation delivered on branch `feature/agentic-cli` (commit `67f02ec503
 
 ---
 
-## 6. Artifact Links
+## 6. Artifact Links & Cross-References
 - Approved Specification: [specification.md](file:///Users/gpfister/.gemini/antigravity/brain/dcd3929e-c85a-4937-80b3-cb0bed1cc2eb/specification.md)
 - Approved Plan: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/eb25fdda-5335-4bda-9e90-46339fb0729b/plan.md)
 - Code Review & QA Audit: [review-agentic-cli.md](file:///Users/gpfister/.gemini/antigravity/brain/13a5ad8e-dd8e-4df1-8afb-78179e777452/review-agentic-cli.md)
-- Related ADR: [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+- Related ADRs:
+  - [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+  - [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
+- Follow-on Release Enhancement:
+  - [[features/strict-semver-release|Feature Specification: Strict SemVer Release Tagging & Release Naming]]
+  - [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging & Release Naming]]

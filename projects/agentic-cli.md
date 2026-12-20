@@ -90,8 +90,8 @@ flowchart TD
 agentic-cli/
 ├── .github/
 │   └── workflows/
-│       ├── ci.yml               # PR validation, linting, cross-platform unit tests, build matrix
-│       └── release.yml          # Tag-driven multi-arch compilation, release notes, asset upload
+│       ├── ci.yml               # PR validation, linting, cross-platform unit tests, build matrix (golangci-lint v1.64.6)
+│       └── release.yml          # Tag-driven multi-arch compilation, release notes, asset upload (trigger: [0-9]+.[0-9]+.[0-9]+*, name: vX.Y.Z)
 ├── cmd/
 │   ├── root.go                  # Root command definition, global flags (--manifest, --json, --verbose)
 │   ├── sync.go                  # Reconciliation command with interactive Bubble Tea prompts
@@ -121,7 +121,7 @@ agentic-cli/
 ├── CONTRIBUTING.md              # Contributor guidelines
 ├── go.mod                       # Go 1.27 module definition
 ├── go.sum                       # Dependency checksums
-├── install.sh                   # Multi-platform bootstrap installation script
+├── install.sh                   # Multi-platform bootstrap installation script (fallback 1.0.0, input sanitization)
 ├── LICENSE                      # MIT License (Copyright 2026 Greg PFISTER)
 ├── Makefile                     # Developer targets (build, test, lint, cross-compile, install)
 ├── README.md                    # Comprehensive usage, architecture, and configuration guide
@@ -189,5 +189,8 @@ make install
 - [[features/agentic-cli|Feature Specification: agentic-cli]]
 - [[architecture/agentic-cli|Architecture Design & Work Breakdown: agentic-cli]]
 - [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+- [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
+- [[features/strict-semver-release|Feature Specification: Strict SemVer Release Tagging & Release Naming]]
+- [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging & Release Naming]]
 - [[architecture/overview|Workspace Architecture Overview]]
 - Code Review & QA Audit: [review-agentic-cli.md](file:///Users/gpfister/.gemini/antigravity/brain/13a5ad8e-dd8e-4df1-8afb-78179e777452/review-agentic-cli.md)

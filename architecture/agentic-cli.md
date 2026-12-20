@@ -203,6 +203,10 @@ A thorough quality assurance review was performed by `@coding-review` ([review-a
 - [[projects/agentic-cli|Project Topology: agentic-cli]]
 - [[features/agentic-cli|Feature Specification: agentic-cli]]
 - [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli|ADR-020: Declarative Workspace Synchronization & Management via agentic-cli]]
+- [[architecture/adr-021-strict-semver-release-tagging-and-release-naming|ADR-021: Strict SemVer Release Tagging (X.Y.Z) & Release Naming (vX.Y.Z) for agentic-cli]]
+- Follow-on Strict SemVer Release Enhancement:
+  - [[features/strict-semver-release|Feature Specification: Strict SemVer Release Tagging & Release Naming]]
+  - [[architecture/strict-semver-release|Architecture Plan: Strict SemVer Release Tagging & Release Naming]]
 - Approved Technical Specification: [specification.md](file:///Users/gpfister/.gemini/antigravity/brain/dcd3929e-c85a-4937-80b3-cb0bed1cc2eb/specification.md)
 - Approved Implementation Plan: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/eb25fdda-5335-4bda-9e90-46339fb0729b/plan.md)
 - Code Review & QA Audit: [review-agentic-cli.md](file:///Users/gpfister/.gemini/antigravity/brain/13a5ad8e-dd8e-4df1-8afb-78179e777452/review-agentic-cli.md)
