@@ -1,10 +1,11 @@
 ---
 title: "Architecture Plan: agentic-coding Consolidation & Workspace Scaffolding"
 date: "2026-12-30"
-status: "Planned (Post-Plan Hook)"
+status: "Pre-Merge (QA Review Passed)"
 slug: "agentic-coding-consolidation"
 specification_path: "/Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/specification.md"
 plan_path: "/Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/plan.md"
+review_path: "/Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/review-agentic-coding-consolidation.md"
 adrs:
   - "[[architecture/adr-020-agentic-coding-consolidation|ADR-020]]"
 tags:
@@ -14,14 +15,17 @@ tags:
   - agentic-project-documenting-plugin
   - agentic-project-grooming-plugin
   - consolidation
-  - planned
+  - ready-for-merge
 ---
 
 # Architecture Plan: `agentic-coding` Consolidation & Workspace Scaffolding
 
-> [!NOTE] Lifecycle Status: Post-Plan Hook (`defer_pr=true`)
+> [!NOTE] Lifecycle Status: Pre-Merge Hook (`defer_pr=true`)
 > - **Approved Specification**: [specification.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/specification.md)
 > - **Approved Plan**: [plan.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/plan.md)
+> - **QA Review Report**: [review-agentic-coding-consolidation.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/review-agentic-coding-consolidation.md) (**PASS — Ready for Merge Confirmation**)
+> - **Feature Spec**: [[features/agentic-coding-consolidation|Feature: agentic-coding Consolidation]]
+> - **Plugin Page**: [[plugins/agentic-coding|Plugin: agentic-coding]]
 > - **Decision Record**: [[architecture/adr-020-agentic-coding-consolidation|ADR-020: Consolidate Coding, Documenting & Grooming Plugins into agentic-coding]]
 
 ---
@@ -72,9 +76,9 @@ flowchart TD
 
 | Repository | Path | Branch / Isolation | Remote Push | Local Deployment |
 | :--- | :--- | :--- | :--- | :--- |
-| **`agentic-coding`** (New) | [agentic-coding/](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding) | `main` (`git init -b main`, initial commit) | **No** (local-only, no remote configured) | Not Required |
-| **`agentic`** (Root Workspace) | [agentic/](file:///Users/gpfister/Development/Projects/gpfister/agentic) | `feature/agentic-coding-consolidation` in `.worktrees/agentic-coding-consolidation` | Standard (`@coding-merge` handles merge/cleanup) | Not Required |
-| **Legacy Source Plugins** | `agentic-coding-plugin/`, `agentic-project-documenting-plugin/`, `agentic-project-grooming-plugin/` | Read-only (untouched locally) | N/A | N/A |
+| **`agentic-coding`** (New) | [agentic-coding/](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding) | `main` (`git init -b main`, initial commit `e3e4aa3`) | **No** (local-only, no remote configured) | Not Required |
+| **`agentic`** (Root Workspace) | [agentic/](file:///Users/gpfister/Development/Projects/gpfister/agentic) | `feature/agentic-coding-consolidation` (`cfc9ab2`) in `.worktrees/agentic-coding-consolidation` | Standard (`@coding-merge` handles merge/cleanup) | Not Required |
+| **Legacy Source Plugins** | `agentic-coding-plugin/`, `agentic-project-documenting-plugin/`, `agentic-project-grooming-plugin/` | Read-only (`main`, clean & unmodified) | N/A | N/A |
 
 ---
 
@@ -99,3 +103,14 @@ flowchart TD
   - Add `agentic-coding` to `Makefile` (`REPOS`) and `/agentic-coding/` to `.gitignore` while keeping the three legacy entries.
   - Register `agentic-coding/` in `AGENTS.md` (directory tree & Plugin Ecosystem Catalog) and `README.md` (`Repositories & Sub-projects` table).
   - Verify with `git diff` and `make help`.
+
+---
+
+## 4. Implementation & QA Verification Summary
+
+- **`agentic-coding/` (`main` @ `e3e4aa3`)**:
+  - 29 files committed (`uv.lock` generated via `./scripts/post_install.sh`); `scripts/post_install.sh` verified executable (`-rwxr-xr-x`); `git remote -v` empty.
+  - `uv run pytest -v`: **39 passed in 0.03s** (`tests/test_plugin.py`, `tests/test_document.py`, `tests/test_groom.py`, sharing `tests/helpers.py`).
+- **`agentic/` (`.worktrees/agentic-coding-consolidation` @ `cfc9ab2`)**:
+  - `.gitignore` (`+/agentic-coding/`), `AGENTS.md` (+7 lines), `Makefile` (`REPOS` updated), `README.md` (`Repositories & Sub-projects` row added).
+  - `make help` exited `0`; zero unplanned changes; legacy source plugins untouched on `main`.
