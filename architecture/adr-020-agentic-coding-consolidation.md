@@ -14,6 +14,7 @@ tags:
   - agentic-project-grooming-plugin
   - consolidation
   - accepted
+  - released
 aliases:
   - ADR-020
   - adr-020-agentic-coding-consolidation
@@ -21,8 +22,8 @@ aliases:
 
 # ADR-020: Consolidate Coding, Documenting & Grooming Plugins into `agentic-coding`
 
-> [!NOTE] Status: Accepted (Pre-Merge Hook)
-> Approved specification ([specification.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/specification.md)), implementation plan ([plan.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/plan.md)), and QA review ([review-agentic-coding-consolidation.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/review-agentic-coding-consolidation.md)) passed with **39/39 pytest tests passing** in `agentic-coding` (`main` `e3e4aa3`) and root workspace integration ready in `agentic` (`.worktrees/agentic-coding-consolidation` `cfc9ab2`).
+> [!NOTE] Status: Accepted & Released (Post-Merge Hook)
+> [`agentic` PR #6](https://github.com/gpfister/agentic/pull/6) squash-merged into `main` (`6bcbf07`) with `.worktrees/agentic-coding-consolidation` cleaned up; [`agentic-coding`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding) initialized locally on `main` (`e3e4aa3`) with **39/39 pytest tests passing** and no remote configured; legacy plugins remain untouched locally on `main`.
 
 ## Context
 
@@ -48,7 +49,7 @@ Consolidate `agentic-coding-plugin`, `agentic-project-documenting-plugin`, and `
    - Author unified `README.md` and `CONTRIBUTING.md`.
    - Consolidate pytest validation into `agentic-coding/tests/` with shared frontmatter parsing helpers (`tests/helpers.py`) and assertions updated to `agentic-coding`.
 4. **Non-Destructive Root Workspace Registration (`FR-8`)**:
-   - Register `agentic-coding` in root `agentic/Makefile` (`REPOS`), `agentic/.gitignore` (`/agentic-coding/`), `agentic/AGENTS.md`, and `agentic/README.md` via `.worktrees/agentic-coding-consolidation` (`feature/agentic-coding-consolidation`), while preserving `agentic-coding-plugin/`, `agentic-project-documenting-plugin/`, and `agentic-project-grooming-plugin/` locally untouched.
+   - Register `agentic-coding` in root `agentic/Makefile` (`REPOS`), `agentic/.gitignore` (`/agentic-coding/`), `agentic/AGENTS.md`, and `agentic/README.md` via [`agentic` PR #6](https://github.com/gpfister/agentic/pull/6) (`6bcbf07`), while preserving `agentic-coding-plugin/`, `agentic-project-documenting-plugin/`, and `agentic-project-grooming-plugin/` locally untouched.
 
 ---
 
