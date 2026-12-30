@@ -29,6 +29,9 @@ Centralized knowledge base and session tracker for the **Agentic** workspace and
   - [`plugins/agentic-prompt-triage-plugin.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/plugins/agentic-prompt-triage-plugin.md): Specification of `agentic-prompt-triage-plugin` (System 1 Laya Router prompt classifier).
   - [`plugins/agentic-task-monitoring-plugin.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/plugins/agentic-task-monitoring-plugin.md): Specification of `agentic-task-monitoring-plugin` (`@coding-monitor` telemetry and log surveillance).
   - [`plugins/agentic-topic-researching-plugin.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/plugins/agentic-topic-researching-plugin.md): Specification of `agentic-topic-researching-plugin` (`@coding-research` web research, topic investigation, and knowledge synthesis).
+- **`monitoring/`**: Telemetry, stream surveillance logs, anomaly alerts, and post-release verification reports from `@coding-monitor`:
+  - [`monitoring/index.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/monitoring/index.md): Master monitoring & telemetry index.
+  - [`monitoring/agentic-cli-v1-0-0.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/monitoring/agentic-cli-v1-0-0.md): Release 1.0.0 monitoring and telemetry verification for `agentic-cli`.
 - **`research/`**: Research knowledge base indexed by topic and request:
   - [`research/index.md`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-obsidian/research/index.md): Master research index, topic taxonomy, and request log table.
   - `research/topics/`: Long-term thematic knowledge syntheses.

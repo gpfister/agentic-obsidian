@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records Index"
-date: "2026-11-30"
+date: "2026-12-30"
 tags:
   - architecture-decisions
   - adrs
@@ -30,5 +30,8 @@ Directory of formal Architecture Decision Records for the `agentic` workspace.
 | [[architecture/adr-015-minigma-ai-web-app-spartan-ui-and-screen-cleanup\|ADR-015]] | Minigma AI Web App: spartan/ui + Tailwind CSS 4 Migration, Dual-Theme Tokens, and Route Surface Reduction | Accepted | 2026-11-25 | `@angular/material` phase-out, `spartan/ui` + Tailwind CSS 4, Late Sun / Twilight dual-theme tokens, Auth/Onboarding/Chat route reduction, `.worktrees/penpot-ui-alignment` |
 | [[architecture/adr-016-obsidian-vault-worktree-and-pr-lifecycle\|ADR-016]] | Obsidian Vault Git Worktree & PR Lifecycle for @coding-document | Accepted | 2026-11-26 | Self-managed `*-obsidian/` `.worktrees/<slug>` on `docs/<slug>`, `defer_pr` multi-phase accumulation, Remote/Local/Non-Git release, Hybrid PR Waiting Gate, Dual-Mode Question Relay |
 | [[architecture/adr-017-semantic-laya-triage-and-parallel-choice-noul-decomposition\|ADR-017]] | Semantic Laya Triage & Parallel `choice` + `noul` Decomposition | Accepted | 2026-11-26 | `agentic-prompt-triage-plugin`, semantic `criteria` keys, parallel `choice` + `noul`, `requires_changes` / `is_mixed` gating, `usage` diagnostics, calibrated `confidence` |
+| [[architecture/adr-018-design-workflow-integration-and-local-resource-sync\|ADR-018]] | UI Design Resource Lifecycle, Versioning & Local Sync Compliance | Accepted | 2026-11-27 | Mandatory `## Design Resources` in `specification.md`, non-destructive page versioning, `DESIGN.md`/`assets/`/`docs/design/*.penpot` local sync, offline `@coding-review` compliance |
 | [[architecture/adr-019-sketch-first-class-support\|ADR-019]] | First-Class Sketch Support in `agentic-design-plugin` & Ecosystem | Accepted | 2026-11-30 | `SKETCH_MCP_URL`, `PENPOT_MCP_URL`, auto-detection, `get_guide` pre-flight, semantic versioning, symbol/library reuse, `docs/design/*.sketch` local sync, offline `@coding-review` |
+| [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli\|ADR-020]] | Declarative Multi-Repository Workspace Synchronization via `agentic-cli` | Accepted | 2026-12-20 | Go 1.27 CLI (`agentic`), Cobra, Charmbracelet TUI, two-tier state model (`manifest.json` / `manifest-lock.json`), 5-target compilation matrix, universal `install.sh` |
+| [[architecture/adr-021-strict-semver-release-tagging-and-release-naming\|ADR-021]] | Strict SemVer Release Tagging (`X.Y.Z`) and Release Naming (`vX.Y.Z`) for `agentic-cli` | Accepted | 2026-12-20 | Strict SemVer Git tags (`X.Y.Z`, e.g., `1.0.0`), `v`-prefixed GitHub Release naming (`vX.Y.Z`, e.g., `v1.0.0`), installer sanitization & fallback, CI `golangci-lint` `v1.64.6` pin |
 | [[architecture/adr-020-agentic-coding-consolidation\|ADR-020]] | Consolidate Coding, Documenting & Grooming Plugins into `agentic-coding` | Accepted | 2026-12-30 | `agentic-coding`, 10-subagent catalog, 5 skills, unified `rules/AGENTS.md`, shared pytest suite, root workspace registration |
