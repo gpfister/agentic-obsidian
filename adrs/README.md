@@ -1,6 +1,6 @@
 ---
 title: "Architecture Decision Records Index"
-date: "2026-12-20"
+date: "2026-12-30"
 tags:
   - architecture-decisions
   - adrs
@@ -34,3 +34,4 @@ Directory of formal Architecture Decision Records for the `agentic` workspace.
 | [[architecture/adr-019-sketch-first-class-support\|ADR-019]] | First-Class Sketch Support in `agentic-design-plugin` & Ecosystem | Accepted | 2026-11-30 | `SKETCH_MCP_URL`, `PENPOT_MCP_URL`, auto-detection, `get_guide` pre-flight, semantic versioning, symbol/library reuse, `docs/design/*.sketch` local sync, offline `@coding-review` |
 | [[architecture/adr-020-declarative-workspace-synchronization-agentic-cli\|ADR-020]] | Declarative Multi-Repository Workspace Synchronization via `agentic-cli` | Accepted | 2026-12-20 | Go 1.27 CLI (`agentic`), Cobra, Charmbracelet TUI, two-tier state model (`manifest.json` / `manifest-lock.json`), 5-target compilation matrix, universal `install.sh` |
 | [[architecture/adr-021-strict-semver-release-tagging-and-release-naming\|ADR-021]] | Strict SemVer Release Tagging (`X.Y.Z`) and Release Naming (`vX.Y.Z`) for `agentic-cli` | Accepted | 2026-12-20 | Strict SemVer Git tags (`X.Y.Z`, e.g., `1.0.0`), `v`-prefixed GitHub Release naming (`vX.Y.Z`, e.g., `v1.0.0`), installer sanitization & fallback, CI `golangci-lint` `v1.64.6` pin |
+| [[architecture/adr-020-agentic-coding-consolidation\|ADR-020]] | Consolidate Coding, Documenting & Grooming Plugins into `agentic-coding` | Accepted | 2026-12-30 | `agentic-coding`, 10-subagent catalog, 5 skills, unified `rules/AGENTS.md`, shared pytest suite, root workspace registration |

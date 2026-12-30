@@ -1,11 +1,16 @@
 ---
 title: "Workspace Release Changelog"
-date: "2026-12-20"
+date: "2026-12-30"
 status: "active"
 tags:
   - changelog
   - releases
   - multi-repo
+  - agentic-coding
+  - agentic-coding-plugin
+  - agentic-project-documenting-plugin
+  - agentic-project-grooming-plugin
+  - consolidation
   - coding-document
   - obsidian-vault
   - defer-pr
@@ -23,9 +28,10 @@ tags:
   - git-automation
   - agentic-prompt-triage-plugin
   - minigma-ai-web-app
-  - agentic-coding-plugin
+  - spartan-ui
+  - tailwind-v4
+  - angular-19
   - agentic-design-plugin
-  - agentic-project-documenting-plugin
   - coding-design
   - sketch
   - penpot
@@ -42,6 +48,33 @@ tags:
 # Workspace Release Changelog
 
 Chronological log of cross-repository releases, feature merges, and architectural upgrades across the `agentic` workspace.
+
+---
+
+## [2026-12-30] — `agentic-coding` Consolidation & Workspace Scaffolding (`agentic-coding-consolidation`)
+
+> [!NOTE] Release Summary: `agentic-coding-consolidation` Merged & Released
+> - **Architecture Decision**: [[architecture/adr-020-agentic-coding-consolidation|ADR-020: Consolidate Coding, Documenting & Grooming Plugins into agentic-coding]]
+> - **Feature Note**: [[features/agentic-coding-consolidation|Feature: agentic-coding Consolidation & Workspace Scaffolding]]
+> - **Architecture Note**: [[architecture/agentic-coding-consolidation|Architecture Plan: agentic-coding Consolidation & Workspace Scaffolding]]
+> - **Plugin Page**: [[plugins/agentic-coding|Plugin: agentic-coding]]
+> - **Verification**: `39/39` automated tests passing in `agentic-coding` (`uv run pytest` in `0.03s`), `make help` exited `0` in `agentic`, QA review **PASS** ([review-agentic-coding-consolidation.md](file:///Users/gpfister/.gemini/antigravity/brain/2684ca24-8985-41da-b613-9fa4e3cd901c/review-agentic-coding-consolidation.md)) with zero unplanned changes.
+> - **Branch & Worktree Lifecycle**: [`agentic` PR #6](https://github.com/gpfister/agentic/pull/6) squash-merged into `main` (`6bcbf07`); `.worktrees/agentic-coding-consolidation` removed & pruned in `agentic`; `feature/agentic-coding-consolidation` deleted locally & remotely; [`agentic-coding`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding) initialized locally on `main` (`e3e4aa3`, no remote configured per specification); legacy plugins (`agentic-coding-plugin`, `agentic-project-documenting-plugin`, `agentic-project-grooming-plugin`) remain untouched locally on `main`.
+
+### Overview & Key Capabilities Delivered
+Consolidated [`agentic-coding-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding-plugin), [`agentic-project-documenting-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-project-documenting-plugin), and [`agentic-project-grooming-plugin`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-project-grooming-plugin) into a single standalone Antigravity plugin repository ([`agentic-coding`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding)) and registered it in the root [`agentic`](file:///Users/gpfister/Development/Projects/gpfister/agentic) workspace (`FR-1` through `FR-8`):
+- **Standalone Repository & Packaging (`FR-1`, `FR-2`)**:
+  - Initialized `agentic-coding` on `main` (`e3e4aa3`) with `plugin.json` (`agentic-coding`, `0.1.0`, `MIT`), `pyproject.toml`, `LICENSE`, `.gitignore`, and executable `scripts/post_install.sh`.
+- **Unified 10-Subagent & 5-Skill Catalog (`FR-3`, `FR-4`)**:
+  - Merged `@coding`, `@coding-clarify`, `@coding-specify`, `@coding-plan`, `@coding-develop`, `@coding-deploy`, `@coding-review`, `@coding-merge`, `@coding-document`, and `@coding-groom` alongside `clean-code-reviewer`, `coding-orchestrator`, `system`, `coding-document`, and `project-grooming`.
+- **Consolidated Rules, Docs & Shared Test Harness (`FR-5`, `FR-6`, `FR-7`)**:
+  - Unified `rules/AGENTS.md`, `README.md`, `CONTRIBUTING.md`, and `tests/` (`test_plugin.py`, `test_document.py`, `test_groom.py`, and shared `tests/helpers.py`) with **39/39 tests passing**.
+- **Root Workspace Registration (`FR-8`)**:
+  - Registered `agentic-coding` in root `agentic/Makefile`, `.gitignore`, `AGENTS.md`, and `README.md` via [PR #6](https://github.com/gpfister/agentic/pull/6) (`6bcbf07`), preserving all three legacy plugin repositories locally untouched.
+
+### Merged Repositories & Release Commits
+- [`agentic` (root)](file:///Users/gpfister/Development/Projects/gpfister/agentic): [PR #6](https://github.com/gpfister/agentic/pull/6) squash-merged into `main` at `6bcbf07` — `chore(workspace): register consolidated agentic-coding repository (#6)`.
+- [`agentic-coding`](file:///Users/gpfister/Development/Projects/gpfister/agentic/agentic-coding): Initialized locally on `main` at `e3e4aa3` — `feat: initialize consolidated agentic-coding plugin` (**39/39 tests passed**).
 
 ---
 
